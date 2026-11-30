@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#0b0f19"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    
+    <!-- Outer Rim Glow Gradient -->
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Trendline Gradient -->
+    <linearGradient id="lineGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="35%" stop-color="#38bdf8"/>
+      <stop offset="70%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+
+    <!-- Area Fill Gradient -->
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="75%" stop-color="#0284c7" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Candlestick Bar Gradients -->
+    <linearGradient id="barGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="barGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="barGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#15803d" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- Beacon Glow Filter -->
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Squircle Base -->
+  <rect x="20" y="20" width="472" height="472" rx="106" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Border Rim -->
+  <rect x="20" y="20" width="472" height="472" rx="106" fill="none" stroke="url(#rimGrad)" stroke-width="4.5" stroke-opacity="0.55"/>
+
+  <!-- Chart Grid Lines -->
+  <path d="M 82 180 H 430 M 82 266 H 430 M 82 352 H 430" stroke="#334155" stroke-width="1.8" stroke-dasharray="4 8" stroke-opacity="0.45"/>
+  <path d="M 143 120 V 410 M 230 120 V 410 M 317 120 V 410 M 404 120 V 410" stroke="#334155" stroke-width="1.8" stroke-dasharray="4 8" stroke-opacity="0.35"/>
+
+  <!-- Momentum / Volume Bars -->
+  <rect x="102" y="306" width="38" height="104" rx="8" fill="url(#barGrad1)"/>
+  <rect x="168" y="255" width="38" height="155" rx="8" fill="url(#barGrad1)"/>
+  <rect x="235" y="280" width="38" height="130" rx="8" fill="url(#barGrad2)"/>
+  <rect x="301" y="195" width="38" height="215" rx="8" fill="url(#barGrad2)"/>
+  <rect x="368" y="132" width="38" height="278" rx="8" fill="url(#barGrad3)"/>
+
+  <!-- Shaded Area Under Trendline -->
+  <path d="M 82 388 L 143 322 L 215 292 L 287 220 L 359 143 L 420 88 L 420 410 L 82 410 Z" fill="url(#areaGrad)"/>
+
+  <!-- Smooth Rising Trendline -->
+  <path d="M 82 388 Q 143 330 215 292 T 359 143 L 420 88" fill="none" stroke="url(#lineGrad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Glowing Beacon Apex -->
+  <circle cx="420" cy="88" r="28" fill="#4ade80" filter="url(#glow)"/>
+  <circle cx="420" cy="88" r="14" fill="#ffffff"/>
+  
+  <!-- Star Sparkle at Peak -->
+  <polygon points="420,56 428,82 452,88 428,94 420,120 412,94 388,88 412,82" fill="#ffffff" opacity="0.95"/>
+</svg>

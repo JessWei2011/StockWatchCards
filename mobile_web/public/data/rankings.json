@@ -191,27 +191,27 @@
         },
         {
           "rank": "1",
-          "code": "3483",
-          "name": "力致",
-          "category": "伺服器導熱管/散熱",
-          "price": "13.3%",
-          "changePct": "+0.21pt",
-          "score": "+21.3%",
+          "code": "3231",
+          "name": "緯創",
+          "category": "AI伺服器/基板代工",
+          "price": "66.2%",
+          "changePct": "+1.87pt",
+          "score": "+25.5%",
           "monthlyRev": "",
           "earnings": "",
           "catalyst": "",
           "targetPrice": "",
-          "feature": "🔥 真突破·強勢吸籌",
+          "feature": "🟢 波段主力吸籌",
           "isEvolution": true
         },
         {
           "rank": "2",
-          "code": "3035",
-          "name": "智原",
-          "category": "ASIC/IP矽智財",
-          "price": "28.8%",
-          "changePct": "+1.95pt",
-          "score": "+14.7%",
+          "code": "2356",
+          "name": "英業達",
+          "category": "AI伺服器組裝",
+          "price": "70.6%",
+          "changePct": "+0.64pt",
+          "score": "+22.3%",
           "monthlyRev": "",
           "earnings": "",
           "catalyst": "",
@@ -221,27 +221,27 @@
         },
         {
           "rank": "3",
-          "code": "6533",
-          "name": "晶心科",
-          "category": "RISC-V/AI架構",
-          "price": "20.2%",
-          "changePct": "+4.66pt",
-          "score": "+7.7%",
+          "code": "1815",
+          "name": "富喬",
+          "category": "高階玻纖布材料",
+          "price": "54.3%",
+          "changePct": "+5.40pt",
+          "score": "+3.9%",
           "monthlyRev": "",
           "earnings": "",
           "catalyst": "",
           "targetPrice": "",
-          "feature": "💎 波段吸籌·短線洗盤",
+          "feature": "⚪ 主力多空拉鋸",
           "isEvolution": true
         },
         {
           "rank": "4",
-          "code": "6125",
-          "name": "廣運",
-          "category": "水冷雙相浸沒技術",
-          "price": "30.7%",
-          "changePct": "+0.02pt",
-          "score": "+18.0%",
+          "code": "2324",
+          "name": "仁寶",
+          "category": "伺服器與終端代工",
+          "price": "58.0%",
+          "changePct": "+0.77pt",
+          "score": "+17.9%",
           "monthlyRev": "",
           "earnings": "",
           "catalyst": "",
@@ -251,27 +251,27 @@
         },
         {
           "rank": "5",
-          "code": "3037",
-          "name": "欣興",
-          "category": "ABF載板/高階PCB",
-          "price": "71.1%",
+          "code": "2317",
+          "name": "鴻海",
+          "category": "AI伺服器整機製造",
+          "price": "66.3%",
           "changePct": "+0.26pt",
-          "score": "+12.2%",
+          "score": "+20.1%",
           "monthlyRev": "",
           "earnings": "",
           "catalyst": "",
           "targetPrice": "",
-          "feature": "🔥 真突破·強勢吸籌",
+          "feature": "🟢 波段主力吸籌",
           "isEvolution": true
         },
         {
           "rank": "6",
-          "code": "3189",
-          "name": "景碩",
-          "category": "高階載板/記憶體載板",
-          "price": "69.4%",
-          "changePct": "+1.35pt",
-          "score": "+6.4%",
+          "code": "5269",
+          "name": "祥碩",
+          "category": "高速傳輸介面晶片",
+          "price": "56.3%",
+          "changePct": "+1.48pt",
+          "score": "+12.4%",
           "monthlyRev": "",
           "earnings": "",
           "catalyst": "",
@@ -281,27 +281,12 @@
         },
         {
           "rank": "7",
-          "code": "2376",
-          "name": "技嘉",
-          "category": "AI伺服器/GPU散熱",
-          "price": "66.1%",
-          "changePct": "+0.03pt",
-          "score": "+7.9%",
-          "monthlyRev": "",
-          "earnings": "",
-          "catalyst": "",
-          "targetPrice": "",
-          "feature": "🔥 真突破·強勢吸籌",
-          "isEvolution": true
-        },
-        {
-          "rank": "8",
-          "code": "6462",
-          "name": "神盾",
-          "category": "神經網路/AI晶片",
-          "price": "21.3%",
-          "changePct": "+0.79pt",
-          "score": "+7.5%",
+          "code": "4938",
+          "name": "和碩",
+          "category": "伺服器/車用組裝",
+          "price": "76.3%",
+          "changePct": "+0.54pt",
+          "score": "+17.3%",
           "monthlyRev": "",
           "earnings": "",
           "catalyst": "",
@@ -310,13 +295,28 @@
           "isEvolution": true
         },
         {
+          "rank": "8",
+          "code": "3324",
+          "name": "雙鴻",
+          "category": "水冷散熱模組龍頭",
+          "price": "37.6%",
+          "changePct": "+3.88pt",
+          "score": "+0.3%",
+          "monthlyRev": "",
+          "earnings": "",
+          "catalyst": "",
+          "targetPrice": "",
+          "feature": "⚪ 主力多空拉鋸",
+          "isEvolution": true
+        },
+        {
           "rank": "9",
-          "code": "8046",
-          "name": "南電",
-          "category": "ABF載板高階產能",
-          "price": "80.6%",
-          "changePct": "+0.40pt",
-          "score": "+8.5%",
+          "code": "2382",
+          "name": "廣達",
+          "category": "AI伺服器代工龍頭",
+          "price": "81.3%",
+          "changePct": "+0.23pt",
+          "score": "+11.7%",
           "monthlyRev": "",
           "earnings": "",
           "catalyst": "",
@@ -329,9 +329,9 @@
           "code": "4967",
           "name": "十銓",
           "category": "電競與伺服器超頻記憶體",
-          "price": "14.9%",
-          "changePct": "+1.07pt",
-          "score": "+2.1%",
+          "price": "13.7%",
+          "changePct": "+0.20pt",
+          "score": "+4.7%",
           "monthlyRev": "",
           "earnings": "",
           "catalyst": "",
@@ -348,63 +348,63 @@
       "items": [
         {
           "rank": "1",
-          "code": "3037",
-          "name": "欣興",
-          "price": "1305.00"
+          "code": "3491",
+          "name": "昇達科",
+          "price": "1435.00"
         },
         {
           "rank": "2",
-          "code": "8150",
-          "name": "南茂",
-          "price": "127.00"
+          "code": "3661",
+          "name": "世芯-KY",
+          "price": "3650.00"
         },
         {
           "rank": "3",
-          "code": "6213",
-          "name": "聯茂",
-          "price": "683.00"
+          "code": "8150",
+          "name": "南茂",
+          "price": "88.20"
         },
         {
           "rank": "4",
-          "code": "3189",
-          "name": "景碩",
-          "price": "1050.00"
+          "code": "1303",
+          "name": "南亞",
+          "price": "313.00"
         },
         {
           "rank": "5",
-          "code": "8021",
-          "name": "尖點",
-          "price": "553.00"
+          "code": "3715",
+          "name": "定穎投控",
+          "price": "130.50"
         },
         {
           "rank": "6",
-          "code": "8046",
-          "name": "南電",
-          "price": "1460.00"
+          "code": "1815",
+          "name": "富喬",
+          "price": "140.50"
         },
         {
           "rank": "7",
-          "code": "5483",
-          "name": "中美晶",
-          "price": "221.50"
+          "code": "2330",
+          "name": "台積電",
+          "price": "2395.00"
         },
         {
           "rank": "8",
-          "code": "2481",
-          "name": "強茂",
-          "price": "174.50"
+          "code": "3017",
+          "name": "奇鋐",
+          "price": "3040.00"
         },
         {
           "rank": "9",
-          "code": "6683",
-          "name": "雍智科技",
-          "price": "1490.00"
+          "code": "5347",
+          "name": "世界",
+          "price": "138.50"
         },
         {
           "rank": "10",
-          "code": "2454",
-          "name": "聯發科",
-          "price": "4950.00"
+          "code": "2303",
+          "name": "聯電",
+          "price": "104.00"
         }
       ]
     },
@@ -415,63 +415,63 @@
       "items": [
         {
           "rank": "1",
-          "code": "2408",
-          "name": "南亞科",
-          "price": "526.00"
+          "code": "1815",
+          "name": "富喬",
+          "price": "140.50"
         },
         {
           "rank": "2",
-          "code": "2377",
-          "name": "微星",
-          "price": "155.00"
+          "code": "6757",
+          "name": "台灣虎航",
+          "price": "59.00"
         },
         {
           "rank": "3",
-          "code": "6770",
-          "name": "力積電",
-          "price": "76.50"
+          "code": "1303",
+          "name": "南亞",
+          "price": "313.00"
         },
         {
           "rank": "4",
-          "code": "6239",
-          "name": "力成",
-          "price": "308.00"
+          "code": "3661",
+          "name": "世芯-KY",
+          "price": "3650.00"
         },
         {
           "rank": "5",
-          "code": "5425",
-          "name": "台半",
-          "price": "102.00"
+          "code": "3491",
+          "name": "昇達科",
+          "price": "1435.00"
         },
         {
           "rank": "6",
-          "code": "3374",
-          "name": "精材",
-          "price": "467.50"
+          "code": "3715",
+          "name": "定穎投控",
+          "price": "130.50"
         },
         {
           "rank": "7",
-          "code": "4991",
-          "name": "環宇-KY",
-          "price": "534.00"
+          "code": "4977",
+          "name": "眾達-KY",
+          "price": "186.00"
         },
         {
           "rank": "8",
-          "code": "5386",
-          "name": "青雲",
-          "price": "292.50"
+          "code": "3693",
+          "name": "營邦",
+          "price": "682.00"
         },
         {
           "rank": "9",
-          "code": "4958",
-          "name": "臻鼎-KY",
-          "price": "561.00"
+          "code": "3017",
+          "name": "奇鋐",
+          "price": "3040.00"
         },
         {
           "rank": "10",
-          "code": "2308",
-          "name": "台達電",
-          "price": "1885.00"
+          "code": "5340",
+          "name": "建榮",
+          "price": "96.50"
         }
       ]
     },
@@ -482,63 +482,63 @@
       "items": [
         {
           "rank": "1",
-          "code": "8150",
-          "name": "南茂",
-          "price": "127.00"
+          "code": "3491",
+          "name": "昇達科",
+          "price": "1435.00"
         },
         {
           "rank": "2",
-          "code": "3037",
-          "name": "欣興",
-          "price": "1305.00"
+          "code": "3661",
+          "name": "世芯-KY",
+          "price": "3650.00"
         },
         {
           "rank": "3",
-          "code": "2492",
-          "name": "華新科",
-          "price": "361.50"
+          "code": "4927",
+          "name": "泰鼎-KY",
+          "price": "59.50"
         },
         {
           "rank": "4",
-          "code": "3189",
-          "name": "景碩",
-          "price": "1050.00"
+          "code": "1815",
+          "name": "富喬",
+          "price": "140.50"
         },
         {
           "rank": "5",
-          "code": "6213",
-          "name": "聯茂",
-          "price": "683.00"
+          "code": "3715",
+          "name": "定穎投控",
+          "price": "130.50"
         },
         {
           "rank": "6",
-          "code": "8021",
-          "name": "尖點",
-          "price": "553.00"
+          "code": "2330",
+          "name": "台積電",
+          "price": "2395.00"
         },
         {
           "rank": "7",
-          "code": "4958",
-          "name": "臻鼎-KY",
-          "price": "561.00"
+          "code": "5347",
+          "name": "世界",
+          "price": "138.50"
         },
         {
           "rank": "8",
-          "code": "3443",
-          "name": "創意",
-          "price": "8525.00"
+          "code": "2303",
+          "name": "聯電",
+          "price": "104.00"
         },
         {
           "rank": "9",
-          "code": "3441",
-          "name": "聯一光",
-          "price": "211.00"
+          "code": "8150",
+          "name": "南茂",
+          "price": "88.20"
         },
         {
           "rank": "10",
-          "code": "8227",
-          "name": "巨有科技",
-          "price": "370.00"
+          "code": "6239",
+          "name": "力成",
+          "price": "242.00"
         }
       ]
     },
@@ -549,63 +549,63 @@
       "items": [
         {
           "rank": "1",
-          "code": "6239",
-          "name": "力成",
-          "price": "308.00"
+          "code": "1815",
+          "name": "富喬",
+          "price": "140.50"
         },
         {
           "rank": "2",
-          "code": "2408",
-          "name": "南亞科",
-          "price": "526.00"
+          "code": "1303",
+          "name": "南亞",
+          "price": "313.00"
         },
         {
           "rank": "3",
-          "code": "5425",
-          "name": "台半",
-          "price": "102.00"
+          "code": "6757",
+          "name": "台灣虎航",
+          "price": "59.00"
         },
         {
           "rank": "4",
-          "code": "6770",
-          "name": "力積電",
-          "price": "76.50"
+          "code": "3491",
+          "name": "昇達科",
+          "price": "1435.00"
         },
         {
           "rank": "5",
-          "code": "2377",
-          "name": "微星",
-          "price": "155.00"
+          "code": "4927",
+          "name": "泰鼎-KY",
+          "price": "59.50"
         },
         {
           "rank": "6",
-          "code": "8150",
-          "name": "南茂",
-          "price": "127.00"
+          "code": "5340",
+          "name": "建榮",
+          "price": "96.50"
         },
         {
           "rank": "7",
-          "code": "5347",
-          "name": "世界",
-          "price": "187.00"
+          "code": "3661",
+          "name": "世芯-KY",
+          "price": "3650.00"
         },
         {
           "rank": "8",
-          "code": "4991",
-          "name": "環宇-KY",
-          "price": "534.00"
+          "code": "6269",
+          "name": "台郡",
+          "price": "79.50"
         },
         {
           "rank": "9",
-          "code": "3037",
-          "name": "欣興",
-          "price": "1305.00"
+          "code": "2330",
+          "name": "台積電",
+          "price": "2395.00"
         },
         {
           "rank": "10",
-          "code": "3189",
-          "name": "景碩",
-          "price": "1050.00"
+          "code": "3017",
+          "name": "奇鋐",
+          "price": "3040.00"
         }
       ]
     },
@@ -616,103 +616,103 @@
       "items": [
         {
           "rank": "1",
-          "code": "2409",
-          "name": "友達",
-          "foreign": 81467.0,
-          "trust": 4351.0,
-          "dealer": 5470.0,
-          "total": 91289.0,
-          "displayValue": "合計 +91,289 張"
+          "code": "0050",
+          "name": "元大台灣50",
+          "foreign": 22452.0,
+          "trust": 4440.0,
+          "dealer": 11198.0,
+          "total": 38090.0,
+          "displayValue": "合計 +38,090 張"
         },
         {
           "rank": "2",
-          "code": "6770",
-          "name": "力積電",
-          "foreign": 45436.0,
-          "trust": 269.0,
-          "dealer": 4192.0,
-          "total": 49897.0,
-          "displayValue": "合計 +49,897 張"
+          "code": "2409",
+          "name": "友達",
+          "foreign": 24149.0,
+          "trust": 42.0,
+          "dealer": 5525.0,
+          "total": 29716.0,
+          "displayValue": "合計 +29,716 張"
         },
         {
           "rank": "3",
-          "code": "1326",
-          "name": "台化",
-          "foreign": 22015.0,
-          "trust": 85.0,
-          "dealer": 962.0,
-          "total": 23062.0,
-          "displayValue": "合計 +23,062 張"
+          "code": "2618",
+          "name": "長榮航",
+          "foreign": 27890.0,
+          "trust": 55.0,
+          "dealer": 1068.0,
+          "total": 29012.0,
+          "displayValue": "合計 +29,012 張"
         },
         {
           "rank": "4",
-          "code": "2883",
-          "name": "凱基金",
-          "foreign": 8030.0,
-          "trust": 11314.0,
-          "dealer": 1801.0,
-          "total": 21145.0,
-          "displayValue": "合計 +21,145 張"
+          "code": "1815",
+          "name": "富喬",
+          "foreign": 23738.0,
+          "trust": 102.0,
+          "dealer": 69.0,
+          "total": 23909.0,
+          "displayValue": "合計 +23,909 張"
         },
         {
           "rank": "5",
-          "code": "4958",
-          "name": "臻鼎-KY",
-          "foreign": 14023.0,
-          "trust": 3289.0,
-          "dealer": 1352.0,
-          "total": 18664.0,
-          "displayValue": "合計 +18,664 張"
+          "code": "2610",
+          "name": "華航",
+          "foreign": 21874.0,
+          "trust": 115.0,
+          "dealer": 682.0,
+          "total": 22672.0,
+          "displayValue": "合計 +22,672 張"
         },
         {
           "rank": "6",
-          "code": "2886",
-          "name": "兆豐金",
-          "foreign": 13684.0,
-          "trust": 2422.0,
-          "dealer": 1505.0,
-          "total": 17610.0,
-          "displayValue": "合計 +17,610 張"
+          "code": "3481",
+          "name": "群創",
+          "foreign": 21118.0,
+          "trust": 57.0,
+          "dealer": 1011.0,
+          "total": 22185.0,
+          "displayValue": "合計 +22,185 張"
         },
         {
           "rank": "7",
-          "code": "1301",
-          "name": "台塑",
-          "foreign": 15022.0,
-          "trust": 5.0,
-          "dealer": 598.0,
-          "total": 15625.0,
-          "displayValue": "合計 +15,625 張"
+          "code": "1802",
+          "name": "台玻",
+          "foreign": 15908.0,
+          "trust": 3734.0,
+          "dealer": -13.0,
+          "total": 19628.0,
+          "displayValue": "合計 +19,628 張"
         },
         {
           "rank": "8",
-          "code": "2492",
-          "name": "華新科",
-          "foreign": 10010.0,
-          "trust": 2539.0,
-          "dealer": 128.0,
-          "total": 12677.0,
-          "displayValue": "合計 +12,677 張"
+          "code": "2303",
+          "name": "聯電",
+          "foreign": 13864.0,
+          "trust": 1174.0,
+          "dealer": 993.0,
+          "total": 16031.0,
+          "displayValue": "合計 +16,031 張"
         },
         {
           "rank": "9",
-          "code": "3714",
-          "name": "富采",
-          "foreign": 11335.0,
-          "trust": 188.0,
-          "dealer": 115.0,
-          "total": 11638.0,
-          "displayValue": "合計 +11,638 張"
+          "code": "2330",
+          "name": "台積電",
+          "foreign": 6038.0,
+          "trust": 2385.0,
+          "dealer": 149.0,
+          "total": 8572.0,
+          "displayValue": "合計 +8,572 張"
         },
         {
           "rank": "10",
-          "code": "2408",
-          "name": "南亞科",
-          "foreign": 7171.0,
-          "trust": 1137.0,
-          "dealer": 423.0,
-          "total": 8731.0,
-          "displayValue": "合計 +8,731 張"
+          "code": "3231",
+          "name": "緯創",
+          "foreign": 3579.0,
+          "trust": 116.0,
+          "dealer": 629.0,
+          "total": 4325.0,
+          "displayValue": "合計 +4,325 張"
         }
       ]
     },
@@ -723,246 +723,206 @@
       "items": [
         {
           "rank": "1",
-          "code": "2883",
-          "name": "凱基金",
-          "foreign": 8030.0,
-          "trust": 11314.0,
-          "dealer": 1801.0,
-          "total": 21145.0,
-          "displayValue": "投信 +11,314 張"
+          "code": "1303",
+          "name": "南亞",
+          "foreign": -12877.0,
+          "trust": 15637.0,
+          "dealer": 318.0,
+          "total": 3078.0,
+          "displayValue": "投信 +15,637 張"
         },
         {
           "rank": "2",
-          "code": "2801",
-          "name": "彰銀",
-          "foreign": -10186.0,
-          "trust": 11035.0,
-          "dealer": -93.0,
-          "total": 756.0,
-          "displayValue": "投信 +11,035 張"
+          "code": "2891",
+          "name": "中信金",
+          "foreign": -8181.0,
+          "trust": 14693.0,
+          "dealer": 168.0,
+          "total": 6680.0,
+          "displayValue": "投信 +14,693 張"
         },
         {
           "rank": "3",
-          "code": "2884",
-          "name": "玉山金",
-          "foreign": -4853.0,
-          "trust": 5856.0,
-          "dealer": 1205.0,
-          "total": 2208.0,
-          "displayValue": "投信 +5,856 張"
+          "code": "2882",
+          "name": "國泰金",
+          "foreign": -5261.0,
+          "trust": 7799.0,
+          "dealer": -567.0,
+          "total": 1971.0,
+          "displayValue": "投信 +7,799 張"
         },
         {
           "rank": "4",
-          "code": "2892",
-          "name": "第一金",
-          "foreign": -2917.0,
-          "trust": 5509.0,
-          "dealer": 16.0,
-          "total": 2607.0,
-          "displayValue": "投信 +5,509 張"
+          "code": "2881",
+          "name": "富邦金",
+          "foreign": -53.0,
+          "trust": 6927.0,
+          "dealer": -517.0,
+          "total": 6356.0,
+          "displayValue": "投信 +6,927 張"
         },
         {
           "rank": "5",
-          "code": "2409",
-          "name": "友達",
-          "foreign": 81467.0,
-          "trust": 4351.0,
-          "dealer": 5470.0,
-          "total": 91289.0,
-          "displayValue": "投信 +4,351 張"
-        },
-        {
-          "rank": "6",
-          "code": "2327",
-          "name": "國巨*",
-          "foreign": -2787.0,
-          "trust": 3822.0,
-          "dealer": 1461.0,
-          "total": 2497.0,
-          "displayValue": "投信 +3,822 張"
-        },
-        {
-          "rank": "7",
-          "code": "4958",
-          "name": "臻鼎-KY",
-          "foreign": 14023.0,
-          "trust": 3289.0,
-          "dealer": 1352.0,
-          "total": 18664.0,
-          "displayValue": "投信 +3,289 張"
-        },
-        {
-          "rank": "8",
-          "code": "2492",
-          "name": "華新科",
-          "foreign": 10010.0,
-          "trust": 2539.0,
-          "dealer": 128.0,
-          "total": 12677.0,
-          "displayValue": "投信 +2,539 張"
-        },
-        {
-          "rank": "9",
-          "code": "2886",
-          "name": "兆豐金",
-          "foreign": 13684.0,
-          "trust": 2422.0,
-          "dealer": 1505.0,
-          "total": 17610.0,
-          "displayValue": "投信 +2,422 張"
-        },
-        {
-          "rank": "10",
           "code": "0050",
           "name": "元大台灣50",
-          "foreign": -32346.0,
-          "trust": 2250.0,
-          "dealer": 1005.0,
-          "total": -29092.0,
-          "displayValue": "投信 +2,250 張"
-        },
-        {
-          "rank": "1",
-          "code": "3105",
-          "name": "3105",
-          "foreign": 19594.0,
-          "trust": 7171.0,
-          "dealer": 12423.0,
-          "total": 0.0,
-          "displayValue": "投信 +7,171 張"
-        },
-        {
-          "rank": "2",
-          "code": "4958",
-          "name": "臻鼎-KY",
-          "foreign": 30707.0,
-          "trust": 4846.0,
-          "dealer": 25861.0,
-          "total": 0.0,
-          "displayValue": "投信 +4,846 張"
-        },
-        {
-          "rank": "3",
-          "code": "8021",
-          "name": "尖點",
-          "foreign": 4343.0,
-          "trust": 1455.0,
-          "dealer": 2888.0,
-          "total": 0.0,
-          "displayValue": "投信 +1,455 張"
-        },
-        {
-          "rank": "4",
-          "code": "3037",
-          "name": "欣興",
-          "foreign": 7077.0,
-          "trust": 1733.0,
-          "dealer": 5344.0,
-          "total": 0.0,
-          "displayValue": "投信 +1,733 張"
-        },
-        {
-          "rank": "5",
-          "code": "3055",
-          "name": "蔚華科",
-          "foreign": 566.0,
-          "trust": 268.0,
-          "dealer": 298.0,
-          "total": 0.0,
-          "displayValue": "投信 +268 張"
+          "foreign": 22452.0,
+          "trust": 4440.0,
+          "dealer": 11198.0,
+          "total": 38090.0,
+          "displayValue": "投信 +4,440 張"
         },
         {
           "rank": "6",
-          "code": "3374",
-          "name": "3374 ⚡(隔日衝)",
-          "foreign": 635.0,
-          "trust": 293.0,
-          "dealer": 342.0,
-          "total": 0.0,
-          "displayValue": "投信 +293 張"
+          "code": "1802",
+          "name": "台玻",
+          "foreign": 15908.0,
+          "trust": 3734.0,
+          "dealer": -13.0,
+          "total": 19628.0,
+          "displayValue": "投信 +3,734 張"
         },
         {
           "rank": "7",
-          "code": "6770",
-          "name": "力積電",
-          "foreign": 58341.0,
-          "trust": 13001.0,
-          "dealer": 45340.0,
-          "total": 0.0,
-          "displayValue": "投信 +13,001 張"
+          "code": "1216",
+          "name": "統一",
+          "foreign": -1161.0,
+          "trust": 2507.0,
+          "dealer": 136.0,
+          "total": 1482.0,
+          "displayValue": "投信 +2,507 張"
         },
         {
           "rank": "8",
-          "code": "5309",
-          "name": "5309",
-          "foreign": 5303.0,
-          "trust": 1579.0,
-          "dealer": 3724.0,
-          "total": 0.0,
-          "displayValue": "投信 +1,579 張"
+          "code": "2330",
+          "name": "台積電",
+          "foreign": 6038.0,
+          "trust": 2385.0,
+          "dealer": 149.0,
+          "total": 8572.0,
+          "displayValue": "投信 +2,385 張"
         },
         {
           "rank": "9",
-          "code": "6531",
-          "name": "愛普*",
-          "foreign": 1988.0,
-          "trust": 565.0,
-          "dealer": 1423.0,
-          "total": 0.0,
-          "displayValue": "投信 +565 張"
+          "code": "2027",
+          "name": "大成鋼",
+          "foreign": 1419.0,
+          "trust": 1470.0,
+          "dealer": 443.0,
+          "total": 3332.0,
+          "displayValue": "投信 +1,470 張"
         },
         {
           "rank": "10",
-          "code": "6187",
-          "name": "6187",
-          "foreign": 869.0,
-          "trust": 297.0,
-          "dealer": 572.0,
-          "total": 0.0,
-          "displayValue": "投信 +297 張"
+          "code": "8021",
+          "name": "尖點",
+          "foreign": -1485.0,
+          "trust": 1401.0,
+          "dealer": -102.0,
+          "total": -186.0,
+          "displayValue": "投信 +1,401 張"
         },
         {
           "rank": "1",
-          "code": "3231",
-          "name": "緯創 ⚡(隔日衝)",
-          "foreign": 4425.0,
-          "trust": 23676.0,
-          "dealer": -19251.0,
+          "code": "6757",
+          "name": "台灣虎航",
+          "foreign": 3827.0,
+          "trust": 997.0,
+          "dealer": 2830.0,
           "total": 0.0,
-          "displayValue": "投信 +23,676 張"
+          "displayValue": "投信 +997 張"
         },
         {
           "rank": "2",
-          "code": "2353",
-          "name": "宏碁",
-          "foreign": 2662.0,
-          "trust": 8176.0,
-          "dealer": -5514.0,
+          "code": "3715",
+          "name": "定穎投控",
+          "foreign": 2541.0,
+          "trust": 1049.0,
+          "dealer": 1492.0,
           "total": 0.0,
-          "displayValue": "投信 +8,176 張"
+          "displayValue": "投信 +1,049 張"
         },
         {
           "rank": "3",
-          "code": "6669",
-          "name": "緯穎",
-          "foreign": 469.0,
-          "trust": 1385.0,
-          "dealer": -916.0,
+          "code": "4927",
+          "name": "泰鼎-KY",
+          "foreign": 7601.0,
+          "trust": 2448.0,
+          "dealer": 5153.0,
           "total": 0.0,
-          "displayValue": "投信 +1,385 張"
+          "displayValue": "投信 +2,448 張"
         },
         {
           "rank": "4",
-          "code": "3034",
-          "name": "聯詠",
-          "foreign": 560.0,
-          "trust": 1605.0,
-          "dealer": -1045.0,
+          "code": "3693",
+          "name": "營邦 ⚡(隔日衝)",
+          "foreign": 253.0,
+          "trust": 123.0,
+          "dealer": 130.0,
           "total": 0.0,
-          "displayValue": "投信 +1,605 張"
+          "displayValue": "投信 +123 張"
         },
         {
           "rank": "5",
+          "code": "6191",
+          "name": "精成科",
+          "foreign": 2237.0,
+          "trust": 747.0,
+          "dealer": 1490.0,
+          "total": 0.0,
+          "displayValue": "投信 +747 張"
+        },
+        {
+          "rank": "6",
+          "code": "3491",
+          "name": "昇達科",
+          "foreign": 418.0,
+          "trust": 172.0,
+          "dealer": 246.0,
+          "total": 0.0,
+          "displayValue": "投信 +172 張"
+        },
+        {
+          "rank": "7",
+          "code": "2426",
+          "name": "鼎元 ⚡(隔日衝)",
+          "foreign": 3280.0,
+          "trust": 897.0,
+          "dealer": 2383.0,
+          "total": 0.0,
+          "displayValue": "投信 +897 張"
+        },
+        {
+          "rank": "8",
+          "code": "3081",
+          "name": "聯亞",
+          "foreign": 667.0,
+          "trust": 441.0,
+          "dealer": 226.0,
+          "total": 0.0,
+          "displayValue": "投信 +441 張"
+        },
+        {
+          "rank": "9",
+          "code": "4991",
+          "name": "環宇-KY",
+          "foreign": 1110.0,
+          "trust": 589.0,
+          "dealer": 521.0,
+          "total": 0.0,
+          "displayValue": "投信 +589 張"
+        },
+        {
+          "rank": "10",
+          "code": "3234",
+          "name": "光環",
+          "foreign": 1006.0,
+          "trust": 522.0,
+          "dealer": 484.0,
+          "total": 0.0,
+          "displayValue": "投信 +522 張"
+        },
+        {
+          "rank": "1",
           "code": "6831",
           "name": "邁科",
           "foreign": 209.0,
@@ -972,54 +932,94 @@
           "displayValue": "投信 +549 張"
         },
         {
-          "rank": "6",
-          "code": "3264",
-          "name": "3264",
-          "foreign": 1029.0,
-          "trust": 4449.0,
-          "dealer": -3420.0,
+          "rank": "2",
+          "code": "6265",
+          "name": "方土昶",
+          "foreign": 274.0,
+          "trust": 623.0,
+          "dealer": -349.0,
           "total": 0.0,
-          "displayValue": "投信 +4,449 張"
+          "displayValue": "投信 +623 張"
+        },
+        {
+          "rank": "3",
+          "code": "2376",
+          "name": "技嘉",
+          "foreign": 2424.0,
+          "trust": 4200.0,
+          "dealer": -1776.0,
+          "total": 0.0,
+          "displayValue": "投信 +4,200 張"
+        },
+        {
+          "rank": "4",
+          "code": "8299",
+          "name": "群聯",
+          "foreign": 1047.0,
+          "trust": 2306.0,
+          "dealer": -1259.0,
+          "total": 0.0,
+          "displayValue": "投信 +2,306 張"
+        },
+        {
+          "rank": "5",
+          "code": "6155",
+          "name": "鈞寶",
+          "foreign": 436.0,
+          "trust": 1229.0,
+          "dealer": -793.0,
+          "total": 0.0,
+          "displayValue": "投信 +1,229 張"
+        },
+        {
+          "rank": "6",
+          "code": "3483",
+          "name": "力致",
+          "foreign": 265.0,
+          "trust": 417.0,
+          "dealer": -152.0,
+          "total": 0.0,
+          "displayValue": "投信 +417 張"
         },
         {
           "rank": "7",
-          "code": "2481",
-          "name": "強茂 ⚡(隔日衝)",
-          "foreign": 1764.0,
-          "trust": 9587.0,
-          "dealer": -7823.0,
+          "code": "8150",
+          "name": "南茂",
+          "foreign": 3729.0,
+          "trust": 7603.0,
+          "dealer": -3874.0,
           "total": 0.0,
-          "displayValue": "投信 +9,587 張"
+          "displayValue": "投信 +7,603 張"
         },
         {
           "rank": "8",
-          "code": "2301",
-          "name": "光寶科",
-          "foreign": 1134.0,
-          "trust": 3088.0,
-          "dealer": -1954.0,
+          "code": "6196",
+          "name": "帆宣",
+          "foreign": 590.0,
+          "trust": 978.0,
+          "dealer": -388.0,
           "total": 0.0,
-          "displayValue": "投信 +3,088 張"
+          "displayValue": "投信 +978 張"
         },
         {
           "rank": "9",
-          "code": "2449",
-          "name": "京元電子",
-          "foreign": 1328.0,
-          "trust": 5155.0,
-          "dealer": -3827.0,
+          "code": "3545",
+          "name": "敦泰",
+          "foreign": 158.0,
+          "trust": 294.0,
+          "dealer": -136.0,
           "total": 0.0,
-          "displayValue": "投信 +5,155 張"
+          "displayValue": "投信 +294 張"
         },
         {
           "rank": "10",
-          "code": "8299",
-          "name": "8299 ⚡(隔日衝)",
-          "foreign": 222.0,
-          "trust": 779.0,
-          "dealer": -557.0,
+          "code": "2377",
+          "name": "微星",
+          "foreign": 1714.0,
+          "trust": 2709.0,
+          "dealer": -995.0,
           "total": 0.0,
-          "displayValue": "投信 +779 張"
+          "displayValue": "投信 +2,709 張"
         }
       ]
     },
@@ -1030,63 +1030,63 @@
       "items": [
         {
           "rank": 1,
-          "code": "3441",
-          "name": "聯一光",
-          "displayValue": "+4.81pp"
+          "code": "8227",
+          "name": "巨有科技",
+          "displayValue": "+3.93pp"
         },
         {
           "rank": 2,
-          "code": "6207",
-          "name": "雷科",
-          "displayValue": "+4.58pp"
+          "code": "2376",
+          "name": "技嘉",
+          "displayValue": "+1.97pp"
         },
         {
           "rank": 3,
-          "code": "3105",
-          "name": "穩懋",
-          "displayValue": "+3.87pp"
+          "code": "6510",
+          "name": "精測",
+          "displayValue": "+1.69pp"
         },
         {
           "rank": 4,
-          "code": "8150",
-          "name": "南茂",
-          "displayValue": "+2.86pp"
+          "code": "3363",
+          "name": "上詮",
+          "displayValue": "+1.55pp"
         },
         {
           "rank": 5,
-          "code": "6488",
-          "name": "環球晶",
-          "displayValue": "+2.83pp"
+          "code": "6683",
+          "name": "雍智科技",
+          "displayValue": "+1.51pp"
         },
         {
           "rank": 6,
-          "code": "3026",
-          "name": "禾伸堂",
-          "displayValue": "+2.43pp"
+          "code": "3081",
+          "name": "聯亞",
+          "displayValue": "+1.20pp"
         },
         {
           "rank": 7,
-          "code": "2492",
-          "name": "華新科",
-          "displayValue": "+2.33pp"
+          "code": "6515",
+          "name": "穎崴",
+          "displayValue": "+1.19pp"
         },
         {
           "rank": 8,
-          "code": "2426",
-          "name": "鼎元",
-          "displayValue": "+1.91pp"
+          "code": "3441",
+          "name": "聯一光",
+          "displayValue": "+0.93pp"
         },
         {
           "rank": 9,
-          "code": "5309",
-          "name": "系統電",
-          "displayValue": "+1.74pp"
+          "code": "3529",
+          "name": "力旺",
+          "displayValue": "+0.92pp"
         },
         {
           "rank": 10,
-          "code": "3189",
-          "name": "景碩",
-          "displayValue": "+1.72pp"
+          "code": "6442",
+          "name": "光聖",
+          "displayValue": "+0.85pp"
         }
       ]
     },
@@ -1097,63 +1097,63 @@
       "items": [
         {
           "rank": 1,
-          "code": "6426",
-          "name": "統新",
-          "displayValue": "-4.70pp"
+          "code": "1815",
+          "name": "富喬",
+          "displayValue": "-7.73pp"
         },
         {
           "rank": 2,
-          "code": "3264",
-          "name": "欣銓",
-          "displayValue": "-4.02pp"
+          "code": "6672",
+          "name": "騰輝電子-KY",
+          "displayValue": "-6.69pp"
         },
         {
           "rank": 3,
-          "code": "1815",
-          "name": "富喬",
-          "displayValue": "-3.22pp"
+          "code": "2426",
+          "name": "鼎元",
+          "displayValue": "-4.05pp"
         },
         {
           "rank": 4,
-          "code": "3693",
-          "name": "營邦",
-          "displayValue": "-3.05pp"
+          "code": "3035",
+          "name": "智原",
+          "displayValue": "-3.76pp"
         },
         {
           "rank": 5,
-          "code": "6510",
-          "name": "精測",
-          "displayValue": "-2.44pp"
+          "code": "2492",
+          "name": "華新科",
+          "displayValue": "-3.50pp"
         },
         {
           "rank": 6,
-          "code": "4979",
-          "name": "華星光",
-          "displayValue": "-1.93pp"
+          "code": "6209",
+          "name": "今國光",
+          "displayValue": "-3.21pp"
         },
         {
           "rank": 7,
-          "code": "6669",
-          "name": "緯穎",
-          "displayValue": "-1.67pp"
+          "code": "6217",
+          "name": "中探針",
+          "displayValue": "-2.65pp"
         },
         {
           "rank": 8,
-          "code": "3450",
-          "name": "聯鈞",
-          "displayValue": "-1.64pp"
+          "code": "3661",
+          "name": "世芯-KY",
+          "displayValue": "-2.62pp"
         },
         {
           "rank": 9,
-          "code": "6173",
-          "name": "信昌電",
-          "displayValue": "-1.47pp"
+          "code": "3105",
+          "name": "穩懋",
+          "displayValue": "-2.43pp"
         },
         {
           "rank": 10,
-          "code": "2449",
-          "name": "京元電子",
-          "displayValue": "-1.42pp"
+          "code": "6770",
+          "name": "力積電",
+          "displayValue": "-2.35pp"
         }
       ]
     },
@@ -1164,63 +1164,63 @@
       "items": [
         {
           "rank": 1,
-          "code": "3105",
-          "name": "穩懋",
-          "displayValue": "+3.77pp"
+          "code": "4979",
+          "name": "華星光",
+          "displayValue": "+4.12pp"
         },
         {
           "rank": 2,
-          "code": "6207",
-          "name": "雷科",
-          "displayValue": "+3.49pp"
+          "code": "8227",
+          "name": "巨有科技",
+          "displayValue": "+2.78pp"
         },
         {
           "rank": 3,
-          "code": "8150",
-          "name": "南茂",
-          "displayValue": "+3.39pp"
+          "code": "2376",
+          "name": "技嘉",
+          "displayValue": "+2.69pp"
         },
         {
           "rank": 4,
-          "code": "6426",
-          "name": "統新",
-          "displayValue": "+3.19pp"
+          "code": "6173",
+          "name": "信昌電",
+          "displayValue": "+2.27pp"
         },
         {
           "rank": 5,
-          "code": "6488",
-          "name": "環球晶",
-          "displayValue": "+3.06pp"
+          "code": "6834",
+          "name": "天二科技",
+          "displayValue": "+1.47pp"
         },
         {
           "rank": 6,
-          "code": "3529",
-          "name": "力旺",
-          "displayValue": "+3.05pp"
+          "code": "3665",
+          "name": "貿聯-KY",
+          "displayValue": "+1.44pp"
         },
         {
           "rank": 7,
-          "code": "2426",
-          "name": "鼎元",
-          "displayValue": "+2.96pp"
+          "code": "2375",
+          "name": "凱美",
+          "displayValue": "+1.30pp"
         },
         {
           "rank": 8,
-          "code": "2492",
-          "name": "華新科",
-          "displayValue": "+2.68pp"
+          "code": "2467",
+          "name": "志聖",
+          "displayValue": "+1.21pp"
         },
         {
           "rank": 9,
-          "code": "3026",
-          "name": "禾伸堂",
-          "displayValue": "+2.12pp"
+          "code": "3081",
+          "name": "聯亞",
+          "displayValue": "+1.17pp"
         },
         {
           "rank": 10,
-          "code": "3035",
-          "name": "智原",
-          "displayValue": "+1.95pp"
+          "code": "2345",
+          "name": "智邦",
+          "displayValue": "+1.17pp"
         }
       ]
     },
@@ -1231,63 +1231,63 @@
       "items": [
         {
           "rank": 1,
-          "code": "3693",
-          "name": "營邦",
-          "displayValue": "-5.24pp"
+          "code": "1815",
+          "name": "富喬",
+          "displayValue": "-7.49pp"
         },
         {
           "rank": 2,
-          "code": "3264",
-          "name": "欣銓",
-          "displayValue": "-3.63pp"
+          "code": "6672",
+          "name": "騰輝電子-KY",
+          "displayValue": "-6.61pp"
         },
         {
           "rank": 3,
-          "code": "1815",
-          "name": "富喬",
-          "displayValue": "-3.27pp"
+          "code": "2426",
+          "name": "鼎元",
+          "displayValue": "-4.41pp"
         },
         {
           "rank": 4,
-          "code": "3324",
-          "name": "雙鴻",
-          "displayValue": "-1.92pp"
+          "code": "6805",
+          "name": "富世達",
+          "displayValue": "-3.68pp"
         },
         {
           "rank": 5,
-          "code": "4991",
-          "name": "環宇-KY",
-          "displayValue": "-1.91pp"
+          "code": "3035",
+          "name": "智原",
+          "displayValue": "-3.59pp"
         },
         {
           "rank": 6,
-          "code": "2449",
-          "name": "京元電子",
-          "displayValue": "-1.82pp"
+          "code": "6209",
+          "name": "今國光",
+          "displayValue": "-3.52pp"
         },
         {
           "rank": 7,
-          "code": "6173",
-          "name": "信昌電",
-          "displayValue": "-1.74pp"
+          "code": "2492",
+          "name": "華新科",
+          "displayValue": "-3.47pp"
         },
         {
           "rank": 8,
-          "code": "6223",
-          "name": "旺矽",
-          "displayValue": "-1.45pp"
+          "code": "8021",
+          "name": "尖點",
+          "displayValue": "-3.41pp"
         },
         {
           "rank": 9,
-          "code": "3374",
-          "name": "精材",
-          "displayValue": "-1.30pp"
+          "code": "3693",
+          "name": "營邦",
+          "displayValue": "-3.02pp"
         },
         {
           "rank": 10,
-          "code": "6187",
-          "name": "萬潤",
-          "displayValue": "-1.29pp"
+          "code": "8358",
+          "name": "金居",
+          "displayValue": "-2.93pp"
         }
       ]
     }

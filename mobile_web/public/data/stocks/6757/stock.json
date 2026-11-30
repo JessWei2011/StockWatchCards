@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "stock": {
+    "code": "6757",
+    "name": "台灣虎航",
+    "group": "reports",
+    "market": "TW",
+    "date": "2026-10-12",
+    "isStarred": true
+  },
+  "latestAnalysis": {
+    "date": "2026-10-12",
+    "current": "53.60",
+    "decision": "觀望 / 逢低佈局",
+    "winRate": "56.8%",
+    "pattern": "高檔旗形箱型整理 (Flag / Consolidation)",
+    "confidence": "完全確認",
+    "entry": "52.53",
+    "stop": "52.70",
+    "resist": "69.8",
+    "target": "85.06",
+    "bullish": [
+      "K線：🔥 突破站上月線 (重返多頭生命線)、💎 短中期均線糾纏 (壓縮蓄勢)",
+      "成交量：📈 較昨日增量換手",
+      "RSI：RSI(14): 46.3 多空平衡",
+      "MACD：✨ MACD 零軸下金叉 (低檔反彈轉折)",
+      "KD：✨ KD 黃金交叉 (短線轉強)"
+    ],
+    "bearish": [
+      "籌碼：⚡ 單日大單急拉 (5D +2.8% ｜ 1D +21.8%)",
+      "風控停損：52.70 元"
+    ],
+    "action": "交易方向：做多；建議評級：觀望 / 逢低佈局；策略：右側突破跟隨；目標價：85.06 元；停損：52.70 元。"
+  }
+}

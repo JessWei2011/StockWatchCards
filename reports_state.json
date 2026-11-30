@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-04T14:08:30.119262Z",
+  "updatedAt": "2026-10-10T16:15:28.465425Z",
   "stocks": {
     "1303": {
       "name": "南亞",
@@ -341,8 +341,8 @@
     "4919": {
       "name": "新唐",
       "folder": "IC設計",
-      "updatedAt": "2026-09-21T15:17:35.286631Z",
-      "deletedAt": "2026-09-21T15:17:35.286631Z"
+      "updatedAt": "2026-10-12T13:24:00.000000Z",
+      "deletedAt": null
     },
     "4931": {
       "name": "新盛力",
@@ -678,6 +678,24 @@
       "name": "環宇-KY",
       "folder": "CPO",
       "updatedAt": "2026-10-04T14:08:30.119262Z",
+      "deletedAt": null
+    },
+    "7856": {
+      "name": "漢測",
+      "folder": "探針",
+      "updatedAt": "2026-10-07T16:50:02.482222Z",
+      "deletedAt": null
+    },
+    "00662": {
+      "name": "富邦NASDAQ",
+      "folder": "",
+      "updatedAt": "2026-10-10T16:15:25.731699Z",
+      "deletedAt": "2026-10-10T16:15:25.731699Z"
+    },
+    "2330": {
+      "name": "台積電",
+      "folder": "",
+      "updatedAt": "2026-10-12T13:24:00.000000Z",
       "deletedAt": null
     }
   }

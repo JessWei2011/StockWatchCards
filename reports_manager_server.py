@@ -616,6 +616,7 @@ def _record_client_disconnect(client_id):
 
 
 def _client_watchdog():
+
     """維持背景連線健康監控，依賴使用者點擊『關閉伺服器』或系統管理，避免分頁背景休眠時誤判自動關閉。"""
     while True:
         time.sleep(10)
@@ -1785,6 +1786,58 @@ def _run_generate(args):
         generate_job["finished_at"] = time.time()
 
 
+def _run_nightly_tasks_server():
+    """依序執行：1. 更新所有個股報表 (ALL) 2. Gemini 掃描器 3. ChatGPT 掃描器"""
+    global generate_job, batch_scanner_job, batch_scanner_gemini_job
+    print("[nightly-scheduler] 開始執行每晚自動排程工作...", flush=True)
+    try:
+        # 1. 更新所有個股報表 (ALL)
+        print("[nightly-scheduler] [1/3] 正在更新全部個股報表 (stock_report_generator.py ALL)...", flush=True)
+        with GENERATE_LOCK:
+            generate_job = _new_generate_job()
+            generate_job["running"] = True
+            generate_job["started_at"] = time.time()
+            generate_job["last_output_at"] = time.time()
+        _run_generate(["ALL"])
+        print("[nightly-scheduler] [1/3] 個股報表更新完成。", flush=True)
+
+        # 2. 執行 Gemini 掃描器
+        print("[nightly-scheduler] [2/3] 正在執行 Gemini 掃描器 (batch_scanner_gemini.py)...", flush=True)
+        with BATCH_SCANNER_GEMINI_LOCK:
+            batch_scanner_gemini_job = _new_batch_scanner_job()
+            batch_scanner_gemini_job["running"] = True
+            batch_scanner_gemini_job["started_at"] = time.time()
+            batch_scanner_gemini_job["last_output_at"] = time.time()
+        _run_batch_scanner_gemini()
+        print("[nightly-scheduler] [2/3] Gemini 掃描完成。", flush=True)
+
+        # 3. 執行 ChatGPT 掃描器
+        print("[nightly-scheduler] [3/3] 正在執行 ChatGPT 掃描器 (batch_scanner.py)...", flush=True)
+        with BATCH_SCANNER_LOCK:
+            batch_scanner_job = _new_batch_scanner_job()
+            batch_scanner_job["running"] = True
+            batch_scanner_job["started_at"] = time.time()
+            batch_scanner_job["last_output_at"] = time.time()
+        _run_batch_scanner()
+        print("[nightly-scheduler] [3/3] ChatGPT 掃描完成。", flush=True)
+
+        print("[nightly-scheduler] 每晚排程全部執行完畢！", flush=True)
+    except Exception as e:
+        print(f"[nightly-scheduler] 排程執行失敗: {e}", flush=True)
+
+
+def _nightly_scheduler():
+    """每天 21:35 自動執行每晚排程任務"""
+    last_run_date = None
+    while True:
+        now = datetime.datetime.now()
+        today_str = now.strftime("%Y-%m-%d")
+        if now.hour == 21 and now.minute == 35 and last_run_date != today_str:
+            last_run_date = today_str
+            threading.Thread(target=_run_nightly_tasks_server, daemon=True).start()
+        time.sleep(20)
+
+
 def fetch_institutional_breakdown():
     """即時打 TWSE 官方 API，回傳大盤法人明細（不含自營商避險，合計動態重算以確保相加一致）。"""
     try:
@@ -1870,7 +1923,7 @@ def _market_number(value):
 
 def _market_quote(
     key, label, price, previous_close, source, updated_at="", delayed=False, error=None,
-    open_price=None, high_price=None, low_price=None, turnover=None
+    open_price=None, high_price=None, low_price=None, turnover=None, points=None
 ):
     price = _market_number(price)
     previous_close = _market_number(previous_close)
@@ -1895,6 +1948,7 @@ def _market_quote(
         "updatedAt": updated_at,
         "delayed": delayed,
         "error": error,
+        "points": points or [],
     }
 
 
@@ -1926,6 +1980,155 @@ def _get_taiex_actual_matched_open(today_str):
     return None
 
 
+_YAHOO_TW_POINTS_CACHE = {"timestamp": 0, "points": {}}
+_YAHOO_TW_POINTS_LOCK = threading.Lock()
+_YAHOO_TW_STATUS_CACHE = {"timestamp": 0, "status": {}}
+_YAHOO_TW_STATUS_LOCK = threading.Lock()
+
+_TWSE_CLOSURE_CACHE = {"timestamp": 0, "closed": False, "reason": "", "type": ""}
+_TWSE_CLOSURE_LOCK = threading.Lock()
+
+
+def _check_twse_emergency_closure():
+    """檢查證交所最新新聞公告，判定今日是否有天然災害或重大臨時休市（如颱風假）。"""
+    now = time.time()
+    with _TWSE_CLOSURE_LOCK:
+        if now - _TWSE_CLOSURE_CACHE["timestamp"] < 300 and _TWSE_CLOSURE_CACHE["timestamp"] > 0:
+            return _TWSE_CLOSURE_CACHE["closed"], _TWSE_CLOSURE_CACHE["reason"], _TWSE_CLOSURE_CACHE["type"]
+
+    today_taipei = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+    roc_year = today_taipei.year - 1911
+    month = today_taipei.month
+    day = today_taipei.day
+    date_patterns = [
+        f"{roc_year}年{month}月{day}日",
+        f"{roc_year}年{month:02d}月{day:02d}日",
+        f"{roc_year}/{month}/{day}",
+        f"{roc_year}/{month:02d}/{day:02d}",
+    ]
+
+    is_closed = False
+    reason = ""
+    closure_type = ""
+
+    try:
+        r = requests.get(
+            "https://www.twse.com.tw/rwd/zh/news/newsList?response=json",
+            headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"},
+            timeout=5,
+        )
+        if r.status_code == 200:
+            data = r.json().get("data", [])
+            for row in data:
+                if len(row) >= 2:
+                    title = str(row[1])
+                    for pat in date_patterns:
+                        if pat in title and ("休市" in title or "暫停交易" in title):
+                            is_closed = True
+                            if "颱風" in title or "風災" in title or "天然災害" in title:
+                                reason = "颱風假休市"
+                                closure_type = "typhoon"
+                            elif "休市一天" in title:
+                                # 證交所對颱風假公告慣用標題為「臺灣證券交易所集中交易市場115年10月23日休市一天」
+                                reason = "颱風假休市"
+                                closure_type = "typhoon"
+                            else:
+                                reason = "休市中"
+                                closure_type = "holiday"
+                            break
+                    if is_closed:
+                        break
+    except Exception:
+        pass
+
+    with _TWSE_CLOSURE_LOCK:
+        _TWSE_CLOSURE_CACHE["timestamp"] = now
+        _TWSE_CLOSURE_CACHE["closed"] = is_closed
+        _TWSE_CLOSURE_CACHE["reason"] = reason
+        _TWSE_CLOSURE_CACHE["type"] = closure_type
+    return is_closed, reason, closure_type
+
+
+def _get_yahoo_tw_market_status():
+    with _YAHOO_TW_STATUS_LOCK:
+        return dict(_YAHOO_TW_STATUS_CACHE["status"])
+
+
+def _get_yahoo_tw_indices_points():
+    """向 Yahoo 台灣股市首頁取得加權與櫃買指數當日分時走勢點位與市場狀態。"""
+    now = time.time()
+    with _YAHOO_TW_POINTS_LOCK:
+        if now - _YAHOO_TW_POINTS_CACHE["timestamp"] < 20 and _YAHOO_TW_POINTS_CACHE["points"]:
+            return _YAHOO_TW_POINTS_CACHE["points"]
+    try:
+        resp = requests.get(
+            "https://tw.stock.yahoo.com/",
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                ),
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8,en;q=0.7",
+            },
+            timeout=5,
+        )
+        if resp.ok:
+            html = resp.text
+            pos = html.find("marketIndexBoard")
+            if pos != -1:
+                colon_pos = html.find(":", pos)
+                brace_pos = html.find("{", colon_pos)
+                raw = html[brace_pos:]
+                braces = 0
+                end_idx = 0
+                in_escape = False
+                in_str = False
+                for i, ch in enumerate(raw):
+                    if ch == "\\" and not in_escape:
+                        in_escape = True
+                        continue
+                    if ch == '"' and not in_escape:
+                        in_str = not in_str
+                    elif not in_str:
+                        if ch == "{":
+                            braces += 1
+                        elif ch == "}":
+                            braces -= 1
+                            if braces == 0:
+                                end_idx = i + 1
+                                break
+                    in_escape = False
+                clean_json = raw[:end_idx].replace('\\"', '"').replace("\\\\", "\\")
+                data = json.loads(clean_json)
+                tw_data = data.get("tw", {})
+                res = {}
+                statuses = {}
+                for sym, key in (("^TWII", "taiex"), ("^TWOII", "otc")):
+                    if sym in tw_data:
+                        q_obj = tw_data[sym].get("quote", {})
+                        statuses[key] = q_obj.get("marketStatus")
+                        quotes_list = tw_data[sym].get("indicators", {}).get("quote", [{}])[0]
+                        closes = quotes_list.get("close", [])
+                        valid_pts = [
+                            round(float(c), 2)
+                            for c in closes
+                            if c is not None and isinstance(c, (int, float))
+                        ]
+                        res[key] = valid_pts
+                with _YAHOO_TW_STATUS_LOCK:
+                    _YAHOO_TW_STATUS_CACHE["timestamp"] = now
+                    _YAHOO_TW_STATUS_CACHE["status"] = statuses
+                with _YAHOO_TW_POINTS_LOCK:
+                    _YAHOO_TW_POINTS_CACHE["timestamp"] = now
+                    _YAHOO_TW_POINTS_CACHE["points"] = res
+                return res
+    except Exception:
+        pass
+    with _YAHOO_TW_POINTS_LOCK:
+        return _YAHOO_TW_POINTS_CACHE["points"]
+
+
 def _fetch_twse_market_indexes():
     """讀取證交所 MIS 的上市、櫃買即時指數。"""
     headers = {
@@ -1946,6 +2149,7 @@ def _fetch_twse_market_indexes():
     }
     today_str = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y%m%d")
     actual_taiex_open = _get_taiex_actual_matched_open(today_str)
+    yahoo_points = _get_yahoo_tw_indices_points()
 
     # 取得上市 (TSE) 與上櫃 (OTC) 即時成交交易量（元）
     turnovers = {}
@@ -1972,6 +2176,7 @@ def _fetch_twse_market_indexes():
             high_price=row.get("h"),
             low_price=row.get("l"),
             turnover=turnovers.get(key),
+            points=yahoo_points.get(key, []),
         )
     return result
 
@@ -2010,6 +2215,15 @@ def get_tw_holidays():
         return _TW_HOLIDAYS_CACHE["holidays"]
 
 
+_YAHOO_TXF_STATUS_CACHE = {"timestamp": 0, "status": None}
+_YAHOO_TXF_STATUS_LOCK = threading.Lock()
+
+
+def _get_yahoo_txf_market_status():
+    with _YAHOO_TXF_STATUS_LOCK:
+        return _YAHOO_TXF_STATUS_CACHE["status"]
+
+
 def _fetch_yahoo_taiwan_futures():
     """讀取 Yahoo 的 WTX& 台指期近月；該頁面涵蓋日盤與夜盤報價。"""
     response = requests.get(
@@ -2024,6 +2238,11 @@ def _fetch_yahoo_taiwan_futures():
         matched = re.search(rf'"{field}":(?:\s*"([^"]+)"|([-0-9.]+))', page)
         return (matched.group(1) or matched.group(2)) if matched else None
 
+    market_status = get_value("marketStatus")
+    with _YAHOO_TXF_STATUS_LOCK:
+        _YAHOO_TXF_STATUS_CACHE["timestamp"] = time.time()
+        _YAHOO_TXF_STATUS_CACHE["status"] = market_status
+
     raw_time = get_value("regularMarketTime")
     updated_at = ""
     if raw_time:
@@ -2037,12 +2256,23 @@ def _fetch_yahoo_taiwan_futures():
                 ).strftime("%Y-%m-%d %H:%M:%S")
         except Exception:
             pass
+    points = []
+    m_closes = re.search(r'"indicators":\{"quote":\[\{"close":\[(.*?)\]', page)
+    if m_closes:
+        for x in m_closes.group(1).split(","):
+            x = x.strip()
+            if x and x != "null":
+                try:
+                    points.append(round(float(x), 2))
+                except Exception:
+                    pass
     return _market_quote(
         "txf", "台指近全", get_value("regularMarketPrice"), get_value("previousClose"),
         "Yahoo 台指近月全盤", updated_at,
         open_price=get_value("openPrice") or get_value("regularMarketOpen"),
         high_price=get_value("dayHighPrice") or get_value("regularMarketDayHigh"),
         low_price=get_value("dayLowPrice") or get_value("regularMarketDayLow"),
+        points=points,
     )
 
 
@@ -2062,6 +2292,11 @@ def _fetch_yahoo_us_index(key, label, symbol):
     timestamps = payload[0].get("timestamp") or []
     quote_data = payload[0].get("indicators", {}).get("quote", [{}])[0]
     closes = quote_data.get("close", [])
+    valid_pts = [
+        round(float(c), 2)
+        for c in closes
+        if c is not None and isinstance(c, (int, float))
+    ]
     opens = [x for x in quote_data.get("open", []) if x is not None]
     highs = [x for x in quote_data.get("high", []) if x is not None]
     lows = [x for x in quote_data.get("low", []) if x is not None]
@@ -2071,6 +2306,32 @@ def _fetch_yahoo_us_index(key, label, symbol):
     open_price = opens[0] if opens else meta.get("regularMarketOpen")
     high_price = meta.get("regularMarketDayHigh") or (max(highs) if highs else None)
     low_price = meta.get("regularMarketDayLow") or (min(lows) if lows else None)
+    if open_price is None or high_price is None or low_price is None:
+        try:
+            d_resp = requests.get(
+                f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}",
+                params={"range": "5d", "interval": "1d"},
+                headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"},
+                timeout=5,
+            )
+            if d_resp.ok:
+                d_payload = d_resp.json().get("chart", {}).get("result", [])
+                if d_payload:
+                    d_quote = d_payload[0].get("indicators", {}).get("quote", [{}])[0]
+                    if open_price is None:
+                        d_opens = [x for x in d_quote.get("open", []) if x is not None]
+                        if d_opens:
+                            open_price = d_opens[-1]
+                    if high_price is None:
+                        d_highs = [x for x in d_quote.get("high", []) if x is not None]
+                        if d_highs:
+                            high_price = d_highs[-1]
+                    if low_price is None:
+                        d_lows = [x for x in d_quote.get("low", []) if x is not None]
+                        if d_lows:
+                            low_price = d_lows[-1]
+        except Exception:
+            pass
     updated_at = ""
     if timestamps:
         updated_at = datetime.datetime.fromtimestamp(timestamps[-1], tz=datetime.timezone.utc).astimezone(
@@ -2081,6 +2342,7 @@ def _fetch_yahoo_us_index(key, label, symbol):
         open_price=open_price,
         high_price=high_price,
         low_price=low_price,
+        points=valid_pts,
     )
 
 
@@ -2136,24 +2398,142 @@ def fetch_market_pulse(force_refresh=False, markets=None):
             items.append(quote_data if not isinstance(quote_data, Exception) else failed_quote(key, label, "Yahoo Finance 延遲行情", quote_data))
     today_taipei = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
     today_str = today_taipei.strftime("%Y-%m-%d")
+    today_num_str = today_taipei.strftime("%Y%m%d")
     holidays = get_tw_holidays()
     is_tw_holiday = today_str in holidays
     tw_holiday_name = holidays.get(today_str, "")
 
     taipei_minutes = today_taipei.hour * 60 + today_taipei.minute
     taipei_weekday = today_taipei.isoweekday()
+    is_weekend = taipei_weekday >= 6
 
-    if is_tw_holiday or taipei_weekday >= 6:
+    # 1. 檢查證交所天然災害／臨時休市公告 (如颱風假)
+    is_twse_closed, closure_reason, closure_type = _check_twse_emergency_closure()
+
+    # 2. 檢查 Yahoo 官方市場狀態 (open / close)
+    yahoo_tw_status = _get_yahoo_tw_market_status()
+    yahoo_txf_status = _get_yahoo_txf_market_status()
+
+    # 3. 檢查 MIS 最新交易日是否為前一交易日
+    twse_data = fetched.get("twse")
+    mis_date_is_old = False
+    if isinstance(twse_data, dict):
+        taiex_item = twse_data.get("taiex", {})
+        taiex_time = str(taiex_item.get("updatedAt", ""))
+        if taiex_time and not taiex_time.startswith(today_num_str):
+            mis_date_is_old = True
+
+    # 判斷台股現貨休市與開盤狀態
+    tw_closed_reason = ""
+    tw_closed_type = ""
+    is_special_closed = False
+
+    if is_twse_closed:
         tw_active = False
-        txf_active = False
+        tw_closed_reason = closure_reason or "颱風假休市"
+        tw_closed_type = closure_type or "typhoon"
+        is_special_closed = True
+    elif is_tw_holiday:
+        tw_active = False
+        tw_closed_reason = f"{tw_holiday_name}休市" if tw_holiday_name else "國定假日休市"
+        tw_closed_type = "holiday"
+    elif is_weekend:
+        tw_active = False
+        tw_closed_reason = "週末休市"
+        tw_closed_type = "weekend"
+    elif (yahoo_tw_status.get("taiex") == "close" or yahoo_tw_status.get("otc") == "close") and (540 <= taipei_minutes < 810):
+        tw_active = False
+        tw_closed_reason = "颱風假休市" if mis_date_is_old else "休市中"
+        tw_closed_type = "typhoon" if mis_date_is_old else "closed"
+        is_special_closed = True
+    elif taipei_minutes < 540:
+        tw_active = False
+        tw_closed_reason = "未開盤"
+        tw_closed_type = "closed"
+    elif taipei_minutes >= 810:
+        tw_active = False
+        tw_closed_reason = "已收盤"
+        tw_closed_type = "closed"
     else:
-        tw_active = 540 <= taipei_minutes < 810
-        txf_active = (525 <= taipei_minutes < 825) or (taipei_minutes >= 900) or (taipei_weekday in (2, 3, 4, 5, 6) and taipei_minutes < 300)
+        if mis_date_is_old and taipei_minutes >= 555:
+            tw_active = False
+            tw_closed_reason = "颱風假休市"
+            tw_closed_type = "typhoon"
+            is_special_closed = True
+        else:
+            tw_active = True
+            tw_closed_reason = ""
+            tw_closed_type = "open"
 
+    # 判斷台指期（全盤）休市與開盤狀態
+    txf_closed_reason = ""
+    txf_closed_type = ""
+    if is_twse_closed:
+        txf_active = False
+        txf_closed_reason = closure_reason or "颱風假休市"
+        txf_closed_type = closure_type or "typhoon"
+    elif is_tw_holiday:
+        txf_active = False
+        txf_closed_reason = f"{tw_holiday_name}休市" if tw_holiday_name else "國定假日休市"
+        txf_closed_type = "holiday"
+    elif is_weekend:
+        if taipei_weekday == 6 and taipei_minutes < 300:
+            txf_active = True
+            txf_closed_type = "open"
+        else:
+            txf_active = False
+            txf_closed_reason = "週末休市"
+            txf_closed_type = "weekend"
+    elif yahoo_txf_status == "close" and ((525 <= taipei_minutes < 825) or taipei_minutes >= 900 or (taipei_weekday in (2, 3, 4, 5, 6) and taipei_minutes < 300)):
+        txf_active = False
+        txf_closed_reason = "颱風假休市" if (is_twse_closed or mis_date_is_old) else "休市中"
+        txf_closed_type = "typhoon" if (is_twse_closed or mis_date_is_old) else "closed"
+    else:
+        is_txf_trading_time = (525 <= taipei_minutes < 825) or (taipei_minutes >= 900) or (taipei_weekday in (2, 3, 4, 5, 6) and taipei_minutes < 300)
+        if is_txf_trading_time:
+            txf_active = True
+            txf_closed_type = "open"
+        else:
+            txf_active = False
+            txf_closed_reason = "盤間休息" if (825 <= taipei_minutes < 900) else "未開盤"
+            txf_closed_type = "closed"
+
+    # 判斷美股休市與開盤狀態
     now_ny = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4)))
     ny_weekday = now_ny.isoweekday()
     ny_minutes = now_ny.hour * 60 + now_ny.minute
-    us_active = (1 <= ny_weekday <= 5) and (570 <= ny_minutes < 960)
+    us_is_weekend = ny_weekday >= 6
+    if us_is_weekend:
+        us_active = False
+        us_closed_reason = "週末休市"
+        us_closed_type = "weekend"
+    elif 570 <= ny_minutes < 960:
+        us_active = True
+        us_closed_reason = ""
+        us_closed_type = "open"
+    elif ny_minutes < 570:
+        us_active = False
+        us_closed_reason = "未開盤"
+        us_closed_type = "closed"
+    else:
+        us_active = False
+        us_closed_reason = "已收盤"
+        us_closed_type = "closed"
+
+    for item in items:
+        k = item.get("key")
+        if k in ("taiex", "otc"):
+            item["marketClosed"] = not tw_active
+            item["closedReason"] = tw_closed_reason
+            item["closedType"] = tw_closed_type
+        elif k == "txf":
+            item["marketClosed"] = not txf_active
+            item["closedReason"] = txf_closed_reason
+            item["closedType"] = txf_closed_type
+        elif k in ("dow", "nasdaq", "sox"):
+            item["marketClosed"] = not us_active
+            item["closedReason"] = us_closed_reason
+            item["closedType"] = us_closed_type
 
     data = {
         "items": items,
@@ -2162,8 +2542,17 @@ def fetch_market_pulse(force_refresh=False, markets=None):
             "twActive": tw_active,
             "txfActive": txf_active,
             "usActive": us_active,
-            "isTwHoliday": is_tw_holiday,
-            "twHolidayName": tw_holiday_name,
+            "twClosedReason": tw_closed_reason,
+            "twClosedType": tw_closed_type,
+            "txfClosedReason": txf_closed_reason,
+            "txfClosedType": txf_closed_type,
+            "usClosedReason": us_closed_reason,
+            "usClosedType": us_closed_type,
+            "isTwHoliday": is_tw_holiday or is_twse_closed,
+            "twHolidayName": tw_closed_reason if is_twse_closed else tw_holiday_name,
+            "isWeekend": is_weekend,
+            "isSpecialClosed": is_special_closed,
+            "usIsWeekend": us_is_weekend,
         },
     }
     with MARKET_PULSE_CACHE_LOCK:
@@ -3402,10 +3791,13 @@ class Handler(SimpleHTTPRequestHandler):
             except OSError as error:
                 self._json(500, {"ok": False, "error": f"總經資料寫入失敗: {error}"})
                 return
-            self._json(200, {"ok": True, "entries": saved})
+        if parsed.path == "/api/nightly-trigger":
+            threading.Thread(target=_run_nightly_tasks_server, daemon=True).start()
+            self._json(200, {"ok": True, "message": "夜間排程任務已於背景啟動"})
             return
 
         if parsed.path == "/api/batch-scanner":
+
             global batch_scanner_job
             with BATCH_SCANNER_LOCK:
                 if batch_scanner_job["running"]:
@@ -4224,5 +4616,6 @@ if __name__ == "__main__":
     _stop_legacy_macro_server()
     with ReportsManagerServer(("", PORT), Handler) as httpd:
         threading.Thread(target=_client_watchdog, daemon=True).start()
+        threading.Thread(target=_nightly_scheduler, daemon=True).start()
         print(f"Serving {ROOT_DIR} at http://localhost:{PORT}/reports_manager.html")
         httpd.serve_forever()

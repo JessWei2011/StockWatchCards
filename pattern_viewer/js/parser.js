@@ -153,6 +153,9 @@ window.PatternParser = {
         vol = isNaN(rawNum) ? 0 : rawNum;
       }
 
+      // 排除休市日或無成交量假 K 棒（避免顯示平盤假資料）
+      if (vol <= 0) return;
+
       const m5 = parseFloat(cols[6]);
       const r = parseFloat(cols[7]);
       const macd = parseFloat(cols[8]);

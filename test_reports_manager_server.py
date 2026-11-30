@@ -1565,5 +1565,92 @@ class TestInstitutionalBreakdown(unittest.TestCase):
         self.assertAlmostEqual(round(foreign_net + trust_net + dealer_net, 2), total_row["net"])
 
 
+class TestMarketPulseUsIndex(unittest.TestCase):
+    @patch("requests.get")
+    def test_fetch_yahoo_us_index_fallback_open(self, mock_get):
+        # 模擬 1m API 回傳開盤價為空
+        resp_1m = MagicMock()
+        resp_1m.ok = True
+        resp_1m.json.return_value = {
+            "chart": {
+                "result": [{
+                    "meta": {
+                        "regularMarketPrice": 52177.69,
+                        "previousClose": 51621.5,
+                        "regularMarketDayHigh": 52250.18,
+                        "regularMarketDayLow": 51681.37,
+                    },
+                    "timestamp": [1792096445],
+                    "indicators": {"quote": [{}]},
+                }]
+            }
+        }
+        # 模擬 5d 日線備援 API 回傳開盤價
+        resp_5d = MagicMock()
+        resp_5d.ok = True
+        resp_5d.json.return_value = {
+            "chart": {
+                "result": [{
+                    "indicators": {
+                        "quote": [{
+                            "open": [51858.06],
+                            "high": [52250.18],
+                            "low": [51681.37],
+                        }]
+                    }
+                }]
+            }
+        }
+        mock_get.side_effect = [resp_1m, resp_5d]
+
+        quote_data = server._fetch_yahoo_us_index("dow", "道瓊指數", "^DJI")
+        self.assertEqual(quote_data["price"], 52177.69)
+        self.assertEqual(quote_data["previousClose"], 51621.5)
+        self.assertEqual(quote_data["open"], 51858.06)
+        self.assertEqual(quote_data["high"], 52250.18)
+        self.assertEqual(quote_data["low"], 51681.37)
+        self.assertIn("points", quote_data)
+
+    def test_market_quote_returns_points(self):
+        quote = server._market_quote("tse", "加權指數", 22000, 21900, "測試", points=[21900, 21950, 22000])
+        self.assertEqual(quote["points"], [21900, 21950, 22000])
+
+        quote_empty = server._market_quote("tse", "加權指數", 22000, 21900, "測試")
+        self.assertEqual(quote_empty["points"], [])
+
+    def test_html_contains_yahoo_sparkline_svg_and_clip_paths(self):
+        html_path = server.ROOT_DIR / "reports_manager.html"
+        html_text = html_path.read_text(encoding="utf-8")
+        self.assertIn("clip-above", html_text)
+        self.assertIn("clip-below", html_text)
+        self.assertIn("grad-up", html_text)
+        self.assertIn("grad-down", html_text)
+        self.assertIn('stroke-dasharray="2.5,2"', html_text)
+
+    def test_html_contains_closed_pill_badge_classes(self):
+        html_path = server.ROOT_DIR / "reports_manager.html"
+        html_text = html_path.read_text(encoding="utf-8")
+        self.assertIn(".market-pulse-pill-badge", html_text)
+        self.assertIn(".market-pulse-pill-badge.weekend", html_text)
+        self.assertIn(".market-pulse-pill-badge.holiday", html_text)
+        self.assertIn(".market-pulse-pill-badge.typhoon", html_text)
+
+    def test_fetch_market_pulse_schedule_flags(self):
+        data = server.fetch_market_pulse(force_refresh=True, markets=['tw'])
+        sched = data.get('schedule', {})
+        self.assertIn('twActive', sched)
+        self.assertIn('isTwHoliday', sched)
+        self.assertIn('isWeekend', sched)
+        self.assertIn('isSpecialClosed', sched)
+        self.assertIn('twClosedReason', sched)
+        self.assertIn('twClosedType', sched)
+
+    def test_check_twse_emergency_closure(self):
+        is_closed, reason, closure_type = server._check_twse_emergency_closure()
+        self.assertIsInstance(is_closed, bool)
+        self.assertIsInstance(reason, str)
+        self.assertIsInstance(closure_type, str)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1322,10 +1322,14 @@ def preferred_yahoo_symbols(sid):
 
 def download_market_history(symbol):
     """用可控逾時的 download 介面取代 Ticker.history 的長時間隱性重試。"""
-    return yf.download(
+    df = yf.download(
         symbol, period="1y", interval="1d", auto_adjust=True,
         progress=False, threads=False, timeout=8, multi_level_index=False,
     )
+    if df is not None and not df.empty:
+        # 嚴格過濾休市日/颱風假/非交易日之 Volume=0 平盤假 K 棒（避免 Yahoo Finance 假資料污染）
+        df = df[df["Volume"] > 0]
+    return df
 
 
 def run(ticker_input):
@@ -1611,10 +1615,9 @@ def run(ticker_input):
     output = "\n".join(lines)
 
     market_tag = "(TWO)" if is_otc else "(TW)"
-    dispo_tag = dispo["display_file"] if dispo["is_disposition"] else ""
     safe_name = sanitize_filename(name)
 
-    base_name = sanitize_filename(f"{sid}_{safe_name}{market_tag}{dispo_tag}")
+    base_name = sanitize_filename(f"{sid}_{safe_name}{market_tag}")
     target_dir = find_existing_report_dir(sid, name)
     os.makedirs(target_dir, exist_ok=True)
     fname = os.path.join(target_dir, f"{base_name}.html")

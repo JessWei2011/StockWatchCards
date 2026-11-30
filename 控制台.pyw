@@ -168,6 +168,12 @@ def quit_controller(icon, _item=None) -> None:
 
 
 def make_icon_image() -> Image.Image:
+    icon_path = BASE_DIR / "icon-192.png"
+    if icon_path.exists():
+        try:
+            return Image.open(icon_path).resize((64, 64), Image.Resampling.LANCZOS)
+        except Exception:
+            pass
     image = Image.new("RGBA", (64, 64), "#0f1117")
     draw = ImageDraw.Draw(image)
     draw.rounded_rectangle((5, 5, 59, 59), radius=12, fill="#1d4ed8")

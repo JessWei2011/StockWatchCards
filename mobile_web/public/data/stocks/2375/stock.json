@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "stock": {
+    "code": "2375",
+    "name": "凱美",
+    "group": "reports",
+    "market": "TW",
+    "date": "2026-10-12",
+    "isStarred": false
+  },
+  "latestAnalysis": {
+    "date": "2026-10-12",
+    "current": "129.50",
+    "decision": "觀望 / 逢低佈局",
+    "winRate": "71.8%",
+    "pattern": "雙重底 W底形成突破 (Double Bottom)",
+    "confidence": "完全確認",
+    "entry": "129.50",
+    "stop": "116.00",
+    "resist": "234.7",
+    "target": "335.37",
+    "bullish": [
+      "K線：📈 站穩10MA (短多結構穩固)",
+      "RSI：RSI(14): 59.1 多方推進",
+      "MACD：⚪ MACD 反彈動能趨緩 (紅柱縮小整理)",
+      "KD：📈 KD 多方強勢推進",
+      "籌碼：⚪ 主力多空拉鋸 (5D -1.5% ｜ 1D +0.1%)"
+    ],
+    "bearish": [
+      "成交量：📉 較昨日量縮整理",
+      "風控停損：116.00 元"
+    ],
+    "action": "交易方向：做多；建議評級：觀望 / 逢低佈局；策略：右側突破跟隨；目標價：335.37 元；停損：116.00 元。"
+  }
+}

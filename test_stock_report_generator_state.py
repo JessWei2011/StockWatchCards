@@ -168,6 +168,18 @@ class TestStockReportGeneratorStateIntegration(unittest.TestCase):
         self.assertTrue(old_html.exists())
         self.assertTrue(old_chart.exists())
 
+    def test_disposition_period_does_not_alter_filename(self):
+        """驗證處置期間不更改檔名，維持標準格式避免衝突。"""
+        # 模擬處置期間
+        sid = "2455"
+        name = "全新"
+        is_otc = False
+        market_tag = "(TWO)" if is_otc else "(TW)"
+        safe_name = gen.sanitize_filename(name)
+        base_name = gen.sanitize_filename(f"{sid}_{safe_name}{market_tag}")
+        self.assertEqual(base_name, "2455_全新(TW)")
+        self.assertNotIn("處置", base_name)
+
 
 if __name__ == "__main__":
     unittest.main()

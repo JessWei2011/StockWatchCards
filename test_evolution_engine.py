@@ -228,6 +228,17 @@ class RankingPolicyTests(unittest.TestCase):
             }]
         }, ensure_ascii=False)
 
+        mock_pool = [{
+            'code': '3231', 'name': '緯創', 'category': 'AI伺服器', 'semantic_tags': [],
+            'price': 100.0, 'today_pct': 2.0, 'setup_stage': '剛突破起漲',
+            'score': 110.0, 'holistic_score': 110.0, 'pre_audit_score': 110.0,
+            'reasons': ['站穩5MA'], 'stop_loss': 95.0, 'target_price': '',
+            'technical_target_price': 115.0, 'rr_ratio': 2.0, 'above_5ma': True,
+            'session_date': '2026-09-07', 'date': '09/07', 'score_before_disposition': 110.0,
+            'reasons_before_disposition': ['站穩5MA'], 'disposition': '',
+            'pivot_price': 98.0, 'pivot_distance': 2.0, 'ret5': 3.0,
+        }]
+
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             ranking_md_default = tmp_path / 'ranking_default.md'
@@ -236,6 +247,7 @@ class RankingPolicyTests(unittest.TestCase):
 
             with patch.object(engine, 'OUTPUT_EVO_MD', ranking_md_default), \
                  patch.object(engine, 'RANKING_HISTORY_DIR', tmp_path / 'ranking_history'), \
+                 patch.object(engine, 'build_candidate_pools', return_value=copy.deepcopy(mock_pool)), \
                  patch.object(engine, 'call_gemini_search') as mock_search_def, \
                  patch.object(engine, 'call_gemini_rest') as mock_rest_def, \
                  patch.object(engine, 'get_gemini_api_key', return_value='fake-key'):
@@ -246,6 +258,7 @@ class RankingPolicyTests(unittest.TestCase):
             with patch.object(engine, 'OUTPUT_EVO_MD', ranking_md_research), \
                  patch.object(engine, 'RESEARCH_CARDS_FILE', cards_json), \
                  patch.object(engine, 'RANKING_HISTORY_DIR', tmp_path / 'ranking_history'), \
+                 patch.object(engine, 'build_candidate_pools', return_value=copy.deepcopy(mock_pool)), \
                  patch.object(engine, 'call_gemini_search', return_value=(fake_cards_response, 'gemini-3.8-flash')) as mock_search_res, \
                  patch.object(engine, 'call_gemini_rest', return_value=('覆盤內容', 'gemini-3.8-flash')) as mock_rest_res, \
                  patch.object(engine, 'get_gemini_api_key', return_value='fake-key'):

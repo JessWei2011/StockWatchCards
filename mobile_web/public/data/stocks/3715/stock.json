@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "stock": {
+    "code": "3715",
+    "name": "定穎投控",
+    "group": "reports",
+    "market": "TW",
+    "date": "2026-10-12",
+    "isStarred": false
+  },
+  "latestAnalysis": {
+    "date": "2026-10-12",
+    "current": "139.00",
+    "decision": "買入 (多頭順勢)",
+    "winRate": "72.5%",
+    "pattern": "雙重底 W底形成突破 (Double Bottom)",
+    "confidence": "完全確認",
+    "entry": "139.00",
+    "stop": "120.50",
+    "resist": "202.2",
+    "target": "271.85",
+    "bullish": [
+      "K線：📈 站穩5MA (強勢沿線推升)",
+      "成交量：⚪ 常態量能換手",
+      "RSI：RSI(14): 64.1 多方推進",
+      "MACD：🚀 MACD 零軸上強勢多頭 (紅柱連續放大)",
+      "KD：📈 KD 多方強勢推進"
+    ],
+    "bearish": [
+      "籌碼：⚠️ 單日急殺調節 (5D -4.2% ｜ 1D -13.7%)",
+      "風控停損：120.50 元"
+    ],
+    "action": "交易方向：做多；建議評級：買入 (多頭順勢)；策略：右側突破跟隨；目標價：271.85 元；停損：120.50 元。"
+  }
+}
